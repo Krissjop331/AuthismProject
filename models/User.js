@@ -57,14 +57,18 @@ module.exports = (sequelize, DataTypes) => {
             type: DataTypes.INTEGER,
             defaultValue: 0
         },
-        dislikes: {
-            type: DataTypes.INTEGER,
-            defaultValue: 0
-        },
         blocked: {
             type: DataTypes.BOOLEAN,
             defaultValue: false
-        }
+        },
+        // likes: {
+        //     type: DataTypes.INTEGER,
+        //     defaultValue: 0
+        // },
+        // dislikes: {
+        //     type: DataTypes.INTEGER,
+        //     defaultValue: 0
+        // }
     }, {
         tableName: 'users'
     });
@@ -73,12 +77,12 @@ module.exports = (sequelize, DataTypes) => {
         User.belongsTo(models.Role, { foreignKey: "role_id" });
 
         // PARENTS
-        User.belongsToMany(User, { as: 'children', foreignKey: 'parent_id', through: 'ParentsUsers' });
-        User.belongsToMany(User, { as: 'parents', foreignKey: 'child_id', through: 'ParentsUsers' });
+        User.belongsToMany(User, { as: 'parents', foreignKey: 'parent_id', through: 'ParentsUsers' });
+        User.belongsToMany(User, { as: 'child', foreignKey: 'child_id', through: 'ParentsUsers' });
 
         // DOCTOR
-        User.belongsToMany(User, { as: 'patients', foreignKey: 'doctor_id', through: 'DoctorUser' }); 
-        User.belongsToMany(User, { as: 'guardians', foreignKey: 'child_id', through: 'DoctorUser' }); 
+        User.belongsToMany(User, { as: 'doctor', foreignKey: 'doctor_id', through: 'DoctorUser' }); 
+        User.belongsToMany(User, { as: 'patients', foreignKey: 'child_id', through: 'DoctorUser' }); 
 
         // Friends
         User.belongsToMany(User, { as: 'friends', foreignKey: 'friend_id', through: 'FriendsUser' }); 
@@ -101,9 +105,17 @@ module.exports = (sequelize, DataTypes) => {
         User.hasMany(models.HistoryVisit, { foreignKey: 'history_id' }); 
 
         // FORUM
-        User.hasMany(models.Topics, { foreignKey: 'topics_id' }); 
-        User.hasMany(models.CommentTopics, { foreignKey: 'comment_topics_id' }); 
-        User.hasMany(models.FeaturedForum, {foreignKey: 'featured_forum_id'});
+        User.hasMany(models.Topics, { foreignKey: 'author_id' }); 
+        User.hasMany(models.CommentTopics, { foreignKey: 'author_id' }); 
+        User.hasMany(models.FeaturedForum, {foreignKey: 'user_id'});
+        User.hasMany(models.Forum, {foreignKey: 'author_id'});
+
+
+        // LIKES AND DISLIKES USER
+        // User.belongsTo(models.Likes, { as: 'likedByUserAssociation', foreignKey: 'liked_by_user' }); 
+
+        // User.hasMany(models.Dislikes, { as: 'user_id', foreignKey: 'dislikes_id' }); 
+        // User.hasMany(models.Dislikes, { as: 'dislikes_user_id', foreignKey: 'dislike_id' }); 
     }
 
     return User;
