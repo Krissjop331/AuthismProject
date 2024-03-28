@@ -3,8 +3,8 @@ const express = require('express');
 const router = express.Router();
 const multer = require('multer');
 const uploads = multer();
+const { body, validationResult } = require('express-validator');
 
-const middlewareImage = require("../middleware/uploadImageMiddleware.js");
 const checkRolesMiddleware = require("../middleware/checkRolesMiddleware.js");
 const authMiddleware = require("../middleware/authMiddleware.js");
 const TopicsController = require('../controllers/Forum/TopicsController.js');
@@ -15,15 +15,17 @@ const middlewareImage = middlewareSingle('forum', false);
 // TOPICS
 router.get('/', uploads.none(), TopicsController.getAll);
 router.get('/:id', uploads.none(), TopicsController.getOne);
-router.post('/create', authMiddleware, uploads.none(), TopicsController.create);
-router.put('/update/:id', authMiddleware, uploads.none(), TopicsController.update);
-router.delete('/delete/:id', authMiddleware, uploads.none(), TopicsController.delete);
-
-// COMMENT
-// :id - topics_id
-router.get('/:id/comments/', uploads.none(), TopicsController.getAllComment);
-router.get('/:id/comments/:comment_id', uploads.none(), TopicsController.getOneComment);
-router.post('/:id/comments/create/', authMiddleware, middlewareImage, TopicsController.createComment);
-router.delete('/:id/comments/delete/:comment_id', authMiddleware , checkRolesMiddleware(["admin"]), TopicsController.deleteComment);
+// :id/create/ - forum_id params
+router.post('/:id/create', [
+    body('title')
+        .isLength({min: 3}).withMessage('Заголовок не может быть меньше 3 символов'),
+    body('description')
+        .isString().withMessage('Описание должно быть строкой'),
+], authMiddleware, uploads.none(), TopicsController.create);
+router.put(':id/update/:topics_id', [
+    body('title')
+        .isLength({min: 3}).withMessage('Заголовок не может быть меньше 3 символов'),
+], authMiddleware, uploads.none(), TopicsController.update);
+router.delete(':id/delete/:id', authMiddleware, uploads.none(), TopicsController.delete);
 
 module.exports = router;
