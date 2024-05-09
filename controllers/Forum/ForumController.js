@@ -71,10 +71,10 @@ class ForumController {
     }
 
     async create(req, res) {
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(400).json({ errors: errors.array() });
-        }
+        // const errors = validationResult(req);
+        // if (!errors.isEmpty()) {
+        //     return res.status(400).json({ errors: errors.array() });
+        // }
 
         const {title, description, tags_id} = req.body;
         if(!req.body) return CustomError.handleBadRequest(res, "Данные не получены")
@@ -109,10 +109,10 @@ class ForumController {
     }
 
     async update(req, res) {
-        const errors = validationResult(req);
-        if (!errors.isEmpty()) {
-            return res.status(400).json({ errors: errors.array() });
-        }
+        // const errors = validationResult(req);
+        // if (!errors.isEmpty()) {
+        //     return res.status(400).json({ errors: errors.array() });
+        // }
 
         const {id, title, description, looked, tags_id} = req.params || req.body;
         if(!req.params || !req.body) return CustomError.handleBadRequest(res, "Некорректно переданы данные");

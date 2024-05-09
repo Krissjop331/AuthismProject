@@ -16,8 +16,11 @@ module.exports = (sequelize, DataTypes) => {
     });
 
     Tags.associate = function(models) {
+        Tags.belongsToMany(models.News, { through: 'news_tags', timestamps: false, foreignKey: 'tag_id' });
+
         Tags.hasMany(models.Posts, { foreignKey: "post_id" });
-        Tags.hasMany(models.Forum, { foreignKey: "forum_id" });
+        // Tags.hasMany(models.Forum, { foreignKey: "forum_id" });
+        Tags.hasMany(models.Forum, { foreignKey: "tags_id" });
     }
 
     return Tags;

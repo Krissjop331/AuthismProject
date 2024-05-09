@@ -1,18 +1,18 @@
 #Update
-version: '3.8'
+version: '3.3'
 
 services:
   app:
     container_name: nodejs_app_v2
     build: .
     ports:
-      - "3000:3000"
+      - "5000:5000"
     environment:
       DATABASE_USER: root
       DATABASE_PASSWORD: root
       DATABASE_NAME: authism_birge
-    # volumes:
-    #   - ./stories:/stories
+    volumes:
+      - ../stories:/stories
     networks:
       - my_custom_network
 

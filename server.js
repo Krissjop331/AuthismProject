@@ -6,7 +6,7 @@ const cookie = require('cookie-parser');
 const cors = require('cors');
 const bodyParser = require('body-parser');
 
-const PORT = process.env.SERVER_PORT || 3000;
+const PORT = process.env.SERVER_PORT || 5000;
 const ApiRouter = require("./routes/router.js");
 
 dotenv.config();

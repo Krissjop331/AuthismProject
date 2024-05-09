@@ -17,6 +17,7 @@ const resourcesTypeRouter = require('./resourcesTypeRouter.js');
 const resourcesModuleRouter = require('./resourcesModuleRouter.js');
 const featuredForumRouter = require('./feauredForumRouter.js');
 const likesDislikesRouter = require('./likes_dislikesRouter.js');
+const newsRouter = require('./newsRouter.js')
 
 router.use(`/${config.globalPrefix}/users`, userRouter);
 router.use(`/${config.globalPrefix}/doctor_users`, doctorUserRouter);
@@ -33,5 +34,6 @@ router.use(`/${config.globalPrefix}/resources`, resourcesRouter);
 router.use(`/${config.globalPrefix}/type`, resourcesTypeRouter);
 router.use(`/${config.globalPrefix}/module`, resourcesModuleRouter);
 router.use(`/${config.globalPrefix}/likes`, likesDislikesRouter);
+router.use(`/${config.globalPrefix}/news`, newsRouter);
 
 module.exports = router;

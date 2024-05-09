@@ -3,7 +3,7 @@
         "username": "root",
         "password": "root",
         "database": "authism_birge",
-        "host": "db",
+        "host": "localhost",
         "port": "3306",
         "dialect": "mysql"
     },

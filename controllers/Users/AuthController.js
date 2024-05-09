@@ -30,6 +30,10 @@ const generateToken = (id, roles) => {
 // Если регистрирует админ он изначально может подтвердить пользователя
 
 class AuthController {
+    async test(req, res) {
+        return res.status(200).json({message: "TEST"})
+    }
+
     async refreshTokenIfActive(req, res) {
         try {
             const authHeader = req.headers.authorization;
@@ -57,13 +61,13 @@ class AuthController {
     async signUp(req, res) {
         try {
             const authToken = req.headers.authorization.split(" ")[1] || '';
-            if (!req.body) {
+            if (!req.body || !req.params) {
                 return CustomError.handleNotFound(res, "Вы не авторизованы", 400);
             }
-            const errors = validationResult(req);
-            if(!errors.isEmpty()) {
-                return res.status(400).json({ errors: errors.array() });
-            }
+            // const errors = validationResult(req);
+            // if(!errors.isEmpty()) {
+            //     return res.status(400).json({ errors: errors.array() });
+            // }
             if(authToken !== '' || authToken != undefined) {
                 const { id } = jwt.verify(authToken, secret);
                 const user = await User.findOne({
@@ -100,9 +104,10 @@ class AuthController {
                         first_name: req.body.first_name,
                         last_name: req.body.last_name,
                         email: req.body.email,
+                        login: req.body.login,
                         avatar_url: req.file || "",
                         birthday: req.body.birthday,
-                        phone_number: req.body.phone_number || undefined,
+                        phone_number: req.body.phone_number || '',
                         password: hashPassword,
                         is_active: false,
                         status: req.body.status || "loading",
@@ -144,7 +149,8 @@ class AuthController {
                         first_name: req.body.first_name,
                         last_name: req.body.last_name,
                         email: req.body.email,
-                        avatar_url: "",
+                        login: req.body.login,
+                        avatar_url: req.file || "",
                         birthday: req.body.birthday,
                         phone_number: req.body.phone_number || undefined,
                         password: hashPassword,
@@ -183,10 +189,10 @@ class AuthController {
             if (!req.body) {
                 return CustomError.handleNotFound(res, "Данных нет", 400);
             }
-            const errors = validationResult(req);
-            if (!errors.isEmpty()) {
-                return res.status(400).json({ errors: errors.array() });
-            }
+            // const errors = validationResult(req);
+            // if (!errors.isEmpty()) {
+            //     return res.status(400).json({ errors: errors.array() });
+            // }
 
             let where = {};
             if(req.body.login) where.login = req.body.login
@@ -204,7 +210,7 @@ class AuthController {
                 return res.status(404).json({ message: `Пользователя не существует`, status: 404 });
             }
 
-            const validPassword = bcrypt.compare(req.body.password, user.password);
+            const validPassword = await bcrypt.compare(req.body.password, user.password);
             if (!validPassword) {
                 delete req.body.email;
                 delete req.body.password;
