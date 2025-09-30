@@ -1,0 +1,18 @@
+
+# React / CRA
+node_modules/
+build/
+dist/
+.cache/
+*.map
+
+# env
+.env
+.env.*
+
+# OS/IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
