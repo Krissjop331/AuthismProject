@@ -32,8 +32,6 @@ JWT_SECRET=change-me
 CORS_ORIGINS=http://localhost:3000
 ```
 
-> Рекомендуется не использовать `sequelize.sync({ force: true })` на проде. Настройте миграции через `sequelize-cli`.
-
 ## Основные модули
 - Auth & Users: JWT-логин/регистрация, роли, middleware.
 - Forum/Topics/Tags: создание/чтение, лайки/дизлайки, избранное, комментарии.
